@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="University Bookstore - Create your account"
+    />
+    <title>Registration - University Bookstore</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #f39c12;
+        --light-bg: #ecf0f1;
+        --main-bg: #f7f9fb;
+        --white: #ffffff;
+        --text-dark: #34495e;
+        --border: #bdc3c7;
+        --shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        --success: #27ae60;
+        --error: #e74c3c;
+        --warning: #f39c12;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: var(--text-dark);
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      /* HEADER STYLES */
+      header {
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 15px 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--white);
+      }
+
+      .logo span {
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      nav a {
+        color: var(--white);
+        text-decoration: none;
+        margin-left: 25px;
+        padding: 8px 15px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        display: inline-block;
+      }
+
+      nav a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      nav a.active {
+        background-color: var(--accent);
+        color: var(--primary);
+      }
+
+      /* MAIN CONTENT */
+      .main-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 80px);
+        padding: 40px 20px;
+      }
+
+      .registration-container {
+        background-color: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 45px;
+        max-width: 550px;
+        width: 100%;
+        animation: slideUp 0.5s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .registration-header {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .registration-header h1 {
+        font-size: 28px;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+
+      .registration-header p {
+        color: #888;
+        font-size: 14px;
+      }
+
+      /* FORM STYLES */
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .form-row .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 14px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="tel"],
+      input[type="date"],
+      select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background-color: #f9f9f9;
+      }
+
+      input[type="text"]:focus,
+      input[type="email"]:focus,
+      input[type="password"]:focus,
+      input[type="tel"]:focus,
+      input[type="date"]:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--secondary);
+        background-color: var(--white);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+      }
+
+      input::placeholder {
+        color: #aaa;
+      }
+
+      select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232c3e50' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 35px;
+      }
+
+      /* PASSWORD STRENGTH INDICATOR */
+      .password-strength {
+        margin-top: 8px;
+        display: none;
+      }
+
+      .strength-bar {
+        height: 4px;
+        border-radius: 2px;
+        background-color: #ddd;
+        overflow: hidden;
+        margin-bottom: 5px;
+      }
+
+      .strength-fill {
+        height: 100%;
+        width: 0%;
+        transition: all 0.3s ease;
+      }
+
+      .strength-fill.weak {
+        width: 33%;
+        background-color: var(--error);
+      }
+
+      .strength-fill.medium {
+        width: 66%;
+        background-color: var(--warning);
+      }
+
+      .strength-fill.strong {
+        width: 100%;
+        background-color: var(--success);
+      }
+
+      .strength-text {
+        font-size: 12px;
+        font-weight: 500;
+        color: #666;
+      }
+
+      /* CHECKBOX STYLES */
+      .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: var(--secondary);
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      .checkbox-group label {
+        margin: 0;
+        font-weight: 400;
+        cursor: pointer;
+        font-size: 13px;
+        color: var(--text-dark);
+        line-height: 1.4;
+      }
+
+      .checkbox-group a {
+        color: var(--secondary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .checkbox-group a:hover {
+        text-decoration: underline;
+      }
+
+      /* BUTTON STYLES */
+      .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: inherit;
+      }
+
+      .btn-register {
+        background-color: var(--secondary);
+        color: var(--white);
+      }
+
+      .btn-register:hover {
+        background-color: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+      }
+
+      .btn-register:active {
+        transform: translateY(0);
+      }
+
+      .btn-login {
+        background-color: var(--light-bg);
+        color: var(--primary);
+        border: 2px solid var(--border);
+      }
+
+      .btn-login:hover {
+        background-color: var(--border);
+        border-color: var(--primary);
+      }
+
+      /* LOADING SPINNER */
+      .spinner {
+        display: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid var(--white);
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+        margin-right: 8px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .btn-register.loading {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .btn-register.loading .spinner {
+        display: inline-block;
+      }
+
+      /* ALERT MESSAGES */
+      .alert {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        display: none;
+        animation: slideDown 0.3s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .alert.show {
+        display: block;
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .alert-info {
+        background-color: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+      }
+
+      /* FOOTER */
+      .registration-footer {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .registration-footer a {
+        color: var(--secondary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .registration-footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* VALIDATION FEEDBACK */
+      .form-group.error input,
+      .form-group.error select {
+        border-color: var(--error);
+      }
+
+      .error-message {
+        color: var(--error);
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .form-group.error .error-message {
+        display: block;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        nav {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+        }
+
+        nav a {
+          margin-left: 0;
+          font-size: 13px;
+          padding: 6px 12px;
+        }
+
+        .registration-container {
+          padding: 30px;
+          max-width: 100%;
+        }
+
+        .registration-header h1 {
+          font-size: 24px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .form-row .form-group {
+          margin-bottom: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER SECTION -->
+    <header>
+      <div class="header-content">
+        <a href="../../index.html" class="logo">
+          📚 University <span>Bookstore</span>
+        </a>
+        <nav>
+          <a href="../../index.html">Homepage</a>
+          <a href="../../login/index.html">Login</a>
+          <a href="index.html" class="active">Registration</a>
+          <a href="../../catalogue/index.html">Catalogue</a>
+          <a href="../../cart/index.html">Cart</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <div class="registration-container">
+        <div class="registration-header">
+          <h1>Create Account</h1>
+          <p>Join University Bookstore and start shopping today</p>
+        </div>
+
+        <!-- ALERT MESSAGES -->
+        <div id="successAlert" class="alert alert-success"></div>
+        <div id="errorAlert" class="alert alert-error"></div>
+        <div id="infoAlert" class="alert alert-info"></div>
+
+        <!-- REGISTRATION FORM -->
+        <form id="registrationForm" onsubmit="handleRegistration(event)">
+          <!-- NAME FIELDS -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="John"
+                required
+              />
+              <div class="error-message">First name is required</div>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Doe"
+                required
+              />
+              <div class="error-message">Last name is required</div>
+            </div>
+          </div>
+
+          <!-- EMAIL FIELD -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="john@university.edu"
+              required
+              autocomplete="email"
+            />
+            <div class="error-message">Please enter a valid email address</div>
+          </div>
+
+          <!-- PHONE FIELD -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+91 98765 43210"
+              required
+            />
+            <div class="error-message">Please enter a valid phone number</div>
+          </div>
+
+          <!-- DEPARTMENT FIELD -->
+          <div class="form-group">
+            <label for="department">Department/Course</label>
+            <select id="department" name="department" required>
+              <option value="">-- Select your department --</option>
+              <option value="cse">💻 Computer Science & Engineering</option>
+              <option value="ece">⚡ Electronics & Communication</option>
+              <option value="eee">🔌 Electrical & Electronics</option>
+              <option value="civil">🏗️ Civil Engineering</option>
+              <option value="other">📚 Other</option>
+            </select>
+            <div class="error-message">Please select your department</div>
+          </div>
+
+          <!-- PASSWORD FIELD -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create a strong password"
+              required
+              autocomplete="new-password"
+              oninput="checkPasswordStrength()"
+            />
+            <div class="password-strength" id="passwordStrength">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <div class="strength-text">
+                Password strength: <span id="strengthText">Weak</span>
+              </div>
+            </div>
+            <div class="error-message">
+              Password must be at least 8 characters with uppercase, lowercase,
+              and numbers
+            </div>
+          </div>
+
+          <!-- CONFIRM PASSWORD FIELD -->
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Re-enter your password"
+              required
+              autocomplete="new-password"
+            />
+            <div class="error-message">Passwords do not match</div>
+          </div>
+
+          <!-- CHECKBOXES -->
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" name="terms" required />
+            <label for="terms"
+              >I agree to the
+              <a href="#" target="_blank">Terms of Service</a> and
+              <a href="#" target="_blank">Privacy Policy</a></label
+            >
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="newsletter" name="newsletter" />
+            <label for="newsletter"
+              >Subscribe to our newsletter for book recommendations and
+              offers</label
+            >
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="btn-group">
+            <button type="submit" class="btn-register">
+              <span class="spinner"></span>
+              <span id="registerButtonText">Create Account</span>
+            </button>
+            <button type="button" class="btn-login" onclick="goToLogin()">
+              Already have an account? Sign In
+            </button>
+          </div>
+        </form>
+
+        <!-- FOOTER -->
+        <div class="registration-footer">
+          By registering, you agree to our
+          <a href="#" target="_blank">Terms</a> and
+          <a href="#" target="_blank">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT FUNCTIONALITY -->
+    <script>
+      // Check password strength
+      function checkPasswordStrength() {
+        const password = document.getElementById("password").value;
+        const strengthIndicator = document.getElementById("passwordStrength");
+        const strengthFill = document.getElementById("strengthFill");
+        const strengthText = document.getElementById("strengthText");
+
+        if (password.length === 0) {
+          strengthIndicator.style.display = "none";
+          return "none";
+        }
+
+        strengthIndicator.style.display = "block";
+
+        let strength = 0;
+        const checks = {
+          length: password.length >= 8,
+          uppercase: /[A-Z]/.test(password),
+          lowercase: /[a-z]/.test(password),
+          numbers: /[0-9]/.test(password),
+          special: /[!@#$%^&*]/.test(password),
+        };
+
+        strength = Object.values(checks).filter(Boolean).length;
+
+        let strengthLevel = "weak";
+        if (strength <= 2) {
+          strengthFill.className = "strength-fill weak";
+          strengthText.textContent = "Weak";
+          strengthLevel = "weak";
+        } else if (strength <= 4) {
+          strengthFill.className = "strength-fill medium";
+          strengthText.textContent = "Medium";
+          strengthLevel = "medium";
+        } else {
+          strengthFill.className = "strength-fill strong";
+          strengthText.textContent = "Strong";
+          strengthLevel = "strong";
+        }
+
+        return strengthLevel;
+      }
+
+      // Validate email format
+      function validateEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+
+      // Validate phone number
+      function validatePhone(phone) {
+        const phoneRegex = /^[0-9\s\-\+\(\)]{10,}$/;
+        return phoneRegex.test(phone.replace(/\s/g, ""));
+      }
+
+      // Validate password strength
+      function validatePassword(password) {
+        return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(password);
+      }
+
+      // Set form group error state
+      function setFieldError(fieldId, hasError) {
+        const formGroup = document.getElementById(fieldId).parentElement;
+        if (hasError) {
+          formGroup.classList.add("error");
+        } else {
+          formGroup.classList.remove("error");
+        }
+      }
+
+      // Main registration handler
+      function handleRegistration(event) {
+        event.preventDefault();
+
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const department = document.getElementById("department").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+        const terms = document.getElementById("terms").checked;
+        const newsletter = document.getElementById("newsletter").checked;
+
+        // Clear previous alerts and errors
+        hideAllAlerts();
+        document
+          .querySelectorAll(".form-group")
+          .forEach((group) => group.classList.remove("error"));
+
+        let hasError = false;
+
+        // Validation checks
+        if (!firstName) {
+          setFieldError("firstName", true);
+          hasError = true;
+        }
+
+        if (!lastName) {
+          setFieldError("lastName", true);
+          hasError = true;
+        }
+
+        if (!validateEmail(email)) {
+          setFieldError("email", true);
+          hasError = true;
+        }
+
+        if (!validatePhone(phone)) {
+          setFieldError("phone", true);
+          hasError = true;
+        }
+
+        if (!department) {
+          setFieldError("department", true);
+          hasError = true;
+        }
+
+        if (!validatePassword(password)) {
+          setFieldError("password", true);
+          hasError = true;
+        }
+
+        if (password !== confirmPassword) {
+          setFieldError("confirmPassword", true);
+          hasError = true;
+        }
+
+        if (!terms) {
+          showAlert("error", "You must agree to the Terms of Service");
+          hasError = true;
+        }
+
+        if (hasError) {
+          return;
+        }
+
+        // Show loading state
+        const registerBtn = event.target.querySelector(".btn-register");
+        const buttonText = document.getElementById("registerButtonText");
+        registerBtn.classList.add("loading");
+        buttonText.textContent = "Creating Account...";
+
+        // Simulate API call
+        setTimeout(() => {
+          // Store user data in localStorage
+          const userData = {
+            firstName,
+            lastName,
+            email,
+            phone,
+            department,
+            newsletter,
+            registeredAt: new Date().toISOString(),
+          };
+
+          localStorage.setItem("registeredUser", JSON.stringify(userData));
+          localStorage.setItem("loggedInUser", email);
+
+          showAlert(
+            "success",
+            "Account created successfully! Redirecting to homepage..."
+          );
+
+          // Redirect after 2 seconds
+          setTimeout(() => {
+            window.location.href = "../../index.html";
+          }, 2000);
+        }, 1500);
+      }
+
+      function goToLogin() {
+        window.location.href = "../../login/index.html";
+      }
+
+      function showAlert(type, message) {
+        hideAllAlerts();
+        const alertElement = document.getElementById(`${type}Alert`);
+        alertElement.textContent = message;
+        alertElement.classList.add("show");
+
+        if (type !== "success") {
+          setTimeout(() => {
+            alertElement.classList.remove("show");
+          }, 5000);
+        }
+      }
+
+      function hideAllAlerts() {
+        document.querySelectorAll(".alert").forEach((alert) => {
+          alert.classList.remove("show");
+        });
+      }
+
+      // Real-time validation feedback
+      document
+        .getElementById("firstName")
+        .addEventListener("blur", function () {
+          setFieldError("firstName", !this.value.trim());
+        });
+
+      document.getElementById("lastName").addEventListener("blur", function () {
+        setFieldError("lastName", !this.value.trim());
+      });
+
+      document.getElementById("email").addEventListener("blur", function () {
+        setFieldError("email", !validateEmail(this.value.trim()));
+      });
+
+      document.getElementById("phone").addEventListener("blur", function () {
+        setFieldError("phone", !validatePhone(this.value.trim()));
+      });
+
+      document.getElementById("password").addEventListener("blur", function () {
+        setFieldError("password", !validatePassword(this.value));
+      });
+
+      document
+        .getElementById("confirmPassword")
+        .addEventListener("blur", function () {
+          const password = document.getElementById("password").value;
+          setFieldError("confirmPassword", this.value !== password);
+        });
+    </script>
+  </body>
+</html>

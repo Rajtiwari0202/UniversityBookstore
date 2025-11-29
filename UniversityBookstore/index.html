@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="University Bookstore - Your one-stop shop for academic books"
+    />
+    <title>University Bookstore - Online Bookshop</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #f39c12;
+        --light-bg: #ecf0f1;
+        --main-bg: #f7f9fb;
+        --white: #ffffff;
+        --text-dark: #34495e;
+        --border: #bdc3c7;
+        --shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        background-color: var(--main-bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      /* HEADER STYLES */
+      header {
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 15px 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--white);
+      }
+
+      .logo span {
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      nav a {
+        color: var(--white);
+        text-decoration: none;
+        margin-left: 25px;
+        padding: 8px 15px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        display: inline-block;
+      }
+
+      nav a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      nav a.active {
+        background-color: var(--accent);
+        color: var(--primary);
+      }
+
+      /* MAIN CONTAINER */
+      .container {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 0;
+        max-width: 1400px;
+        margin: 0 auto;
+        min-height: calc(100vh - 80px);
+      }
+
+      /* SIDEBAR */
+      aside {
+        background-color: var(--light-bg);
+        padding: 25px 0;
+        border-right: 1px solid var(--border);
+      }
+
+      aside h3 {
+        color: var(--primary);
+        padding: 0 25px 15px;
+        border-bottom: 3px solid var(--secondary);
+        margin-bottom: 10px;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+      }
+
+      aside ul {
+        list-style: none;
+      }
+
+      aside li a {
+        display: block;
+        padding: 14px 25px;
+        color: var(--text-dark);
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border-left: 4px solid transparent;
+      }
+
+      aside li a:hover {
+        background-color: var(--border);
+        color: var(--primary);
+        border-left-color: var(--secondary);
+        padding-left: 30px;
+      }
+
+      /* MAIN CONTENT */
+      main {
+        background-color: var(--main-bg);
+        padding: 40px;
+        overflow-y: auto;
+      }
+
+      .content-section {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .description-box {
+        background-color: var(--white);
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: var(--shadow);
+        border: 1px solid #e0e0e0;
+      }
+
+      .description-box h2 {
+        color: var(--secondary);
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--light-bg);
+        font-size: 28px;
+      }
+
+      .description-box p {
+        margin-bottom: 16px;
+        color: #555;
+        line-height: 1.8;
+      }
+
+      /* CATALOGUE STYLES */
+      .catalogue-heading {
+        color: var(--secondary);
+        font-size: 26px;
+        margin-bottom: 25px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--light-bg);
+      }
+
+      .catalogue-intro {
+        margin-bottom: 30px;
+        font-size: 15px;
+        color: #666;
+        font-style: italic;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        margin-top: 20px;
+      }
+
+      table thead {
+        background-color: #f0f0f0;
+      }
+
+      table th {
+        padding: 14px;
+        text-align: left;
+        font-weight: 600;
+        color: var(--primary);
+        border-bottom: 2px solid var(--border);
+      }
+
+      table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #e8e8e8;
+      }
+
+      table tr:hover {
+        background-color: #f9f9f9;
+      }
+
+      table tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* RESPONSIVE DESIGN */
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        nav {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+        }
+
+        nav a {
+          margin-left: 0;
+          font-size: 13px;
+        }
+
+        main {
+          padding: 25px;
+        }
+
+        .description-box {
+          padding: 25px;
+        }
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .content-section {
+        animation: fadeIn 0.4s ease;
+      }
+
+      /* UTILITY CLASSES */
+      strong {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      a:focus {
+        outline: 2px solid var(--secondary);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER SECTION -->
+    <header>
+      <div class="header-content">
+        <a href="index.html" class="logo"
+          >📚 University <span>Bookstore</span></a
+        >
+        <nav>
+          <a href="index.html" class="active">Homepage</a>
+          <a href="login/index.html">Login</a>
+          <a href="registration/index.html">Registration</a>
+          <a href="catalogue/index.html">Catalogue</a>
+          <a href="cart/index.html">Cart</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="container">
+      <!-- SIDEBAR -->
+      <aside>
+        <h3>📖 Categories</h3>
+        <ul>
+          <li><a href="#cse" onclick="showCatalogue('cse')">💻 CSE</a></li>
+          <li><a href="#ece" onclick="showCatalogue('ece')">⚡ ECE</a></li>
+          <li><a href="#eee" onclick="showCatalogue('eee')">🔌 EEE</a></li>
+          <li>
+            <a href="#civil" onclick="showCatalogue('civil')">🏗️ CIVIL</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main>
+        <div class="content-section" id="content">
+          <div class="description-box">
+            <h2>Welcome to University Bookstore</h2>
+            <p>
+              Welcome to the <strong>Online University Bookstore</strong> – your
+              ultimate destination for academic excellence. We provide a curated
+              selection of textbooks and reference materials across all
+              engineering disciplines.
+            </p>
+            <p>
+              Our store features books across four major engineering
+              departments:
+            </p>
+            <ul
+              style="margin-left: 20px; margin-top: 15px; margin-bottom: 20px"
+            >
+              <li>
+                <strong>💻 CSE (Computer Science & Engineering)</strong> -
+                Software, algorithms, and programming
+              </li>
+              <li>
+                <strong>⚡ ECE (Electronics & Communication)</strong> - Circuit
+                design and signal processing
+              </li>
+              <li>
+                <strong>🔌 EEE (Electrical & Electronics)</strong> - Power
+                systems and electrical machines
+              </li>
+              <li>
+                <strong>🏗️ CIVIL (Civil Engineering)</strong> - Structures and
+                construction materials
+              </li>
+            </ul>
+            <p>
+              <strong>👈 Get Started:</strong> Select a category from the
+              sidebar to browse our collection. Click on any department link to
+              view available books, authors, and pricing information. Create an
+              account or log in to add items to your cart.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- JAVASCRIPT FOR DYNAMIC CATALOGUE LOADING -->
+    <script>
+      function showCatalogue(department) {
+        const catalogueData = {
+          cse: {
+            title: "💻 Computer Science & Engineering Books",
+            description:
+              "Explore our comprehensive collection of CSE textbooks and reference materials.",
+            books: [
+              {
+                title: "Data Structures in C++",
+                author: "E. Horowitz",
+                price: "₹450",
+              },
+              {
+                title: "Operating System Concepts",
+                author: "A. Silberschatz",
+                price: "₹650",
+              },
+              {
+                title: "Database Management Systems",
+                author: "C. J. Date",
+                price: "₹700",
+              },
+              {
+                title: "Algorithm Design Manual",
+                author: "S. Skiena",
+                price: "₹550",
+              },
+            ],
+          },
+          ece: {
+            title: "⚡ Electronics & Communication Books",
+            description:
+              "Master circuit design, signal processing, and communication systems.",
+            books: [
+              {
+                title: "Integrated Circuit Design",
+                author: "A. Razavi",
+                price: "₹800",
+              },
+              {
+                title: "Digital Signal Processing",
+                author: "J. Proakis",
+                price: "₹900",
+              },
+              {
+                title: "RF and Microwave Design",
+                author: "J. Hong",
+                price: "₹950",
+              },
+            ],
+          },
+          eee: {
+            title: "🔌 Electrical & Electronics Books",
+            description:
+              "Study power systems, electrical machines, and control systems.",
+            books: [
+              {
+                title: "Power System Analysis",
+                author: "J. D. Glover",
+                price: "₹750",
+              },
+              {
+                title: "Electric Machinery Fundamentals",
+                author: "S. Chapman",
+                price: "₹850",
+              },
+              {
+                title: "Control System Engineering",
+                author: "I. Nagrath",
+                price: "₹600",
+              },
+            ],
+          },
+          civil: {
+            title: "🏗️ Civil Engineering Books",
+            description:
+              "Comprehensive resources on structures, materials, and construction.",
+            books: [
+              {
+                title: "Structural Analysis",
+                author: "R. C. Hibbeler",
+                price: "₹700",
+              },
+              {
+                title: "Construction Materials",
+                author: "M. S. Shetty",
+                price: "₹550",
+              },
+              {
+                title: "Soil Mechanics & Foundation",
+                author: "B. Das",
+                price: "₹800",
+              },
+            ],
+          },
+        };
+
+        const data = catalogueData[department];
+        let html = `
+                <div class="description-box">
+                    <h2>${data.title}</h2>
+                    <p class="catalogue-intro">${data.description}</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+        data.books.forEach((book) => {
+          html += `
+                    <tr>
+                        <td><strong>${book.title}</strong></td>
+                        <td>${book.author}</td>
+                        <td>${book.price}</td>
+                        <td><a href="catalogue/index.html" style="padding: 6px 12px; background-color: var(--secondary); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; text-decoration: none; display: inline-block;">View Catalogue</a></td>
+                    </tr>
+                `;
+        });
+
+        html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+        document.getElementById("content").innerHTML = html;
+      }
+    </script>
+  </body>
+</html>
